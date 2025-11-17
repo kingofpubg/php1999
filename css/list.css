@@ -1,0 +1,46 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.product img {
+    width: 120px;        /* cố định chiều rộng */
+    height: auto;        /* chiều cao tự động theo tỉ lệ */
+    object-fit: contain; /* giữ nguyên tỉ lệ, có viền trắng nếu khung lớn hơn */
+    margin-right: 20px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background-color: #f05d5d; /* màu nền để khoảng trắng đẹp hơn */
+}
+
+.product-info h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #007bff;
+}
+
+.product-info p {
+    margin: 5px 0;
+    color: #333;
+}
+
+.product-info .price {
+    color: #28a745;
+    font-weight: bold;
+}
