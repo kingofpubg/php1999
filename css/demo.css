@@ -1,0 +1,28 @@
+body {
+    background: linear-gradient(135deg, #f0f2f5, #e3f2fd);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #28a745;
+}
+
+.btn-buy {
+    background: #007bff;
+    border: none;
+}
+
+.btn-buy:hover {
+    background: #0056b3;
+}
