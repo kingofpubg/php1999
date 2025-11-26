@@ -1,0 +1,76 @@
+<?php
+// lấy được giá trị id ( tham số trên url)
+$id = $_GET["id"];
+
+// láy dữ liệu từ db theo id đã lấy ở trên để cho vào form dưới
+    // các thông số
+    $host = "localhost";
+    $user = "root";
+    $pwd = "root";
+    $db = "t2507e";
+    // b1. kết nối db
+    $conn = new mysqli($host,$user,$pwd,$db);
+    if($conn->connect_error){
+        die("Connect database fail!");
+    }
+$sql = "select * from categories where id=$id";
+$rs = $conn->query($sql);
+if($rs->num_rows == 0){
+    // chuyển về trang 404
+    die("404 not found!");
+}
+
+$data = $rs->fetch_assoc();
+
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit_categories</title>
+    <?php include("html/style.php");?>
+</head>
+<body>
+    <section>
+        <div class="container-fluid">
+            <div class="row">
+                <?php include("html/aside.php");?>
+                <main class="col">
+                    
+                    <h1>Category</h1>
+                       <form action="/update_category.php" method="post" class="row g-3 needs-validation" novalidate>
+                            <input type="hidden" name="id" value="<?php echo $data["id"]; ?>">
+                       <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" name="name" value="<?php echo $data["name"];?>" class="form-control" placeholder="Nhập vào đây">
+                       </div>
+                       <div class="mb-3">
+                          <label  class="form-label">Slug</label>
+                          <input type="text" name="slug" value="<?php echo $data["slug"];?>" class="form-control" placeholder="Nhập vào đây">
+                       </div>
+                       <div class="mb-3">
+                          <div class="form-check">
+                             <input class="form-check-input" type="checkbox" id="disabledFieldsetCheck" disabled>
+                             <label class="form-check-label" for="disabledFieldsetCheck">
+         
+                             </label>
+                           </div>
+                          </div>
+                           <button type="submit" class="btn btn-primary">Submit</button>
+                    
+
+                </main>
+               
+            </div>
+        </div>
+    </section>
+
+    
+
+
+    
+</body>
+</html>
